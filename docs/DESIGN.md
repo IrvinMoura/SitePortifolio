@@ -60,12 +60,8 @@ Visíveis juntos em `/interno/componentes` (só em `npm run dev` e no build de t
 | `Makimono` | `home/Makimono.astro` | Pergaminho do Sobre que desenrola a foto |
 | `InkScript` | `base/InkScript.astro` | Tinta dos títulos `.brush` e eixo do rolo |
 | `SmokeBackground` | `base/SmokeBackground.astro` | Fumaça no fundo que segue o mouse |
-| `Section` | `memorial/Section.astro` | Seção numerada (páginas internas): rótulo, título e conteúdo |
-| `MarginNote` | `memorial/MarginNote.astro` | Nota na coluna direita (desktop) ou bloco em linha (celular) |
-| `SpecSheet` | `memorial/SpecSheet.astro` | Ficha técnica em pares rótulo/valor |
 | `NatureBadge` | `memorial/NatureBadge.astro` | Rótulo da natureza do projeto |
-| `LogList` | `memorial/LogList.astro` | Registro público, do mais recente ao mais antigo |
-| `ContactBlock` | `base/ContactBlock.astro` | E-mail copiável e perfis; só canais que existem |
+| `ContactBlock` | `base/ContactBlock.astro` | Botão que abre o e-mail e o endereço à vista; as redes ficam no rodapé |
 | `Button` | `base/Button.astro` | Link ou botão, primário (shu) ou secundário, seta opcional |
 | `SkipLink`, `SiteHeader`, `SiteFooter` | `base/` | Estrutura de todas as páginas |
 

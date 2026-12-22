@@ -1,13 +1,8 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { getCollection } from 'astro:content';
 import Button from '../../components/base/Button.astro';
 import ContactBlock from '../../components/base/ContactBlock.astro';
-import LogList from '../../components/memorial/LogList.astro';
-import MarginNote from '../../components/memorial/MarginNote.astro';
 import NatureBadge from '../../components/memorial/NatureBadge.astro';
-import Section from '../../components/memorial/Section.astro';
-import SpecSheet from '../../components/memorial/SpecSheet.astro';
 import { NATURES } from '../../content/schemas';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -18,7 +13,6 @@ export const getStaticPaths = (() =>
     ? [{ params: { componentes: 'componentes' } }]
     : []) satisfies GetStaticPaths;
 
-const registro = await getCollection('registro');
 const colors = [
   'paper',
   'paper-2',
@@ -59,9 +53,6 @@ const colors = [
       </a>{' '}
       e <code>código em IBM Plex Mono</code>.
     </p>
-    <MarginNote kicker="Nota de margem">
-      Fica na coluna direita no desktop e vira bloco em linha no celular.
-    </MarginNote>
     <p class="kicker">
       <span class="num">01</span> Rótulo técnico em IBM Plex Mono
     </p>
@@ -88,23 +79,8 @@ const colors = [
         <NatureBadge nature={n} />
       ))}
     </p>
-    <SpecSheet
-      class="wide"
-      items={[
-        { label: 'Natureza', value: 'Projeto próprio' },
-        { label: 'Status', value: 'Em andamento' },
-        { label: 'Stack', value: 'Astro, TypeScript' },
-        { label: 'Link', value: 'Exemplo', href: '#componentes' },
-      ]}
-    />
-    <LogList entries={registro} limit={3} class="wide" />
     <ContactBlock class="wide" />
   </div>
-
-  <Section id="secao" number="09" label="Seção" title="Seção numerada da folha.">
-    <p class="prose">Conteúdo da seção na coluna de texto.</p>
-    <MarginNote>Nota alinhada ao parágrafo anterior.</MarginNote>
-  </Section>
 </BaseLayout>
 
 <style>

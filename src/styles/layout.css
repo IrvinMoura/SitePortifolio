@@ -27,9 +27,6 @@
     .sheet > .label {
       grid-column: 1;
     }
-    .sheet > .note {
-      grid-column: 3;
-    }
     .sheet > .wide {
       grid-column: 2 / -1;
     }

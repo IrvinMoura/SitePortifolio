@@ -6,7 +6,6 @@ import { z } from 'astro/zod';
 export const NATURES = ['cliente', 'academico', 'demonstrativo', 'proprio', 'open-source'] as const;
 export const STATUSES = ['em-producao', 'em-andamento', 'prototipo', 'arquivado'] as const;
 export const AREAS = ['site', 'sistema', 'dashboard', 'automacao', 'integracao', 'ia'] as const;
-export const LOG_TYPES = ['site', 'projeto', 'estudo'] as const;
 
 export const metricSchema = z.object({
   label: z.string().min(1),
@@ -39,12 +38,4 @@ export const memorialSchema = z.object({
   updated: z.coerce.date(),
 });
 
-export const logEntrySchema = z.object({
-  date: z.coerce.date(),
-  type: z.enum(LOG_TYPES),
-  title: z.string().min(1),
-  link: z.string().optional(),
-});
-
 export type MemorialData = z.infer<typeof memorialSchema>;
-export type LogEntryData = z.infer<typeof logEntrySchema>;

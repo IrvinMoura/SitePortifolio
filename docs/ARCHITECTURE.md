@@ -40,13 +40,12 @@ MDX (conteúdo) ──► Astro build (SSG) ──► HTML/CSS estático + ilhas
 ├─ src/
 │  ├─ content/
 │  │  ├─ memoriais/          dados de cada projeto em .mdx, só frontmatter (ADR 009)
-│  │  ├─ registro.json       entradas do changelog/diário (loader file())
 │  │  └─ schemas.ts          schemas Zod puros (testados com Vitest)
 │  ├─ content.config.ts      schemas Zod das collections
 │  ├─ components/
 │  │  ├─ base/               Button, SkipLink, InkScript, SmokeBackground…
 │  │  ├─ home/               Scene, ProjectGates, ToriiGate, Makimono
-│  │  ├─ memorial/           Section, MarginNote, SpecSheet, NatureBadge, LogList
+│  │  ├─ memorial/           NatureBadge
 │  │  └─ islands/            componentes React interativos (figuras)
 │  ├─ layouts/               BaseLayout
 │  ├─ pages/                 rotas (ver abaixo)
@@ -95,11 +94,6 @@ Contato é a seção `#contato` da home (sem página própria no MVP). `/sobre` 
 ```
 Sem corpo MDX: o projeto não tem página própria; o card na home leva a `links.demo` ([ADR 009](decisions/009-projetos-direto-ao-site.md)). Checklist em [QUALITY_GATES.md](QUALITY_GATES.md) › checklist de projeto.
 
-### `registro` (`src/content/registro.json`, uma entrada por objeto com `id`)
-```ts
-{ date: Date, type: 'site' | 'projeto' | 'estudo', title: string, link?: url }
-```
-
 ## Ilhas
 - Hidratação `client:visible` por padrão; `client:idle` só para a figura-assinatura, se o teste mostrar necessidade.
 - Cada ilha recebe o fallback estático como conteúdo do servidor; o JS só melhora.
@@ -111,7 +105,7 @@ Sem corpo MDX: o projeto não tem página própria; o card na home leva a `links
 
 ## SEO e compartilhamento
 - `<title>` e description por página; canonical; `hreflang` quando houver `en`.
-- OG image por página, gerada no build.
+- OG image única para o site, `public/og.jpg` (1200×630), com texto alternativo no `BaseLayout`. Refazer se o nome, a oferta ou o visual do hero mudarem.
 - JSON-LD: `Person` (home), `Article` ou `CreativeWork` (memoriais).
 - `sitemap.xml` via `@astrojs/sitemap`; `robots.txt`.
 

@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
-import { file, glob } from 'astro/loaders';
+import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { logEntrySchema, memorialSchema } from './content/schemas';
+import { memorialSchema } from './content/schemas';
 
 const memoriais = defineCollection({
   loader: glob({ base: './src/content/memoriais', pattern: '**/*.mdx' }),
@@ -17,9 +17,4 @@ const memoriais = defineCollection({
       }),
 });
 
-const registro = defineCollection({
-  loader: file('./src/content/registro.json'),
-  schema: logEntrySchema,
-});
-
-export const collections = { memoriais, registro };
+export const collections = { memoriais };

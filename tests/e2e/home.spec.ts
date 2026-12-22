@@ -169,6 +169,15 @@ test('a prévia do link tem imagem com endereço absoluto e que existe', async (
   expect(response.headers()['content-type']).toContain('image/jpeg');
 });
 
+test('o texto tem fontes reserva para Linux e Android, para a página não pular', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const stack = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+  expect(stack).toContain('Liberation Sans');
+  expect(stack).toContain('fallback: Roboto');
+});
+
 test('dados estruturados da pessoa são JSON válido', async ({ page }) => {
   await page.goto('/');
   const raw = await page.locator('script[type="application/ld+json"]').textContent();

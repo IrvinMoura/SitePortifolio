@@ -53,7 +53,10 @@ export default defineConfig({
       weights: [400, 700],
       styles: ['normal'],
       subsets: ['latin'],
-      fallbacks: ['system-ui', 'sans-serif'],
+      // Terminar em system-ui faz o Astro gerar reservas ajustadas para Roboto (Android), Segoe UI e
+      // Arial. Liberation Sans cobre o Linux, com a largura da Arial. Sem elas, o texto do hero quebra
+      // em mais linhas até a fonte chegar e a página pula (CLS 0,15 no CI).
+      fallbacks: ['Liberation Sans', 'system-ui'],
     },
     {
       provider: fontProviders.fontsource(),

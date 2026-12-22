@@ -77,7 +77,7 @@
     );
     // Espera a fonte de pincel, mas no máximo 1 s: o título nunca fica oculto por rede lenta.
     // Com a abertura do logo (I-21) na tela, espera ela sumir para o hero não pintar escondido.
-    const intro = document.documentElement.classList.contains('intro') ? 1300 : 0;
+    const intro = document.documentElement.classList.contains('intro') ? 500 : 0;
     Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1000))])
       .then(() => new Promise((r) => setTimeout(r, intro)))
       .then(() => {
@@ -99,7 +99,7 @@
       { rootMargin: '0px 0px -15% 0px' },
     );
     // Com a abertura do logo (I-21) na tela, espera ela sumir, como os títulos.
-    const wait = document.documentElement.classList.contains('intro') ? 1300 : 0;
+    const wait = document.documentElement.classList.contains('intro') ? 500 : 0;
     setTimeout(() => marks.forEach((mark) => markObserver.observe(mark)), wait);
   } else {
     for (const mark of marks) mark.classList.add('inked');

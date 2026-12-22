@@ -148,6 +148,27 @@ test('as etapas de um projeto são uma lista de cinco itens', async ({ page }) =
   await expect(strip.getByRole('listitem')).toHaveCount(5);
 });
 
+test('as cinco etapas cabem na tela, sem rolagem lateral', async ({ page }) => {
+  await page.goto('/');
+  const strip = page.getByRole('list', { name: 'Como um projeto anda' });
+  for (const width of [360, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const overflow = await strip.evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(overflow, `${width}px`).toBeLessThanOrEqual(0);
+  }
+});
+
+test('a prévia do link tem imagem com endereço absoluto e que existe', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/');
+  const src = await page.locator('meta[property="og:image"]').getAttribute('content');
+  const response = await request.get(new URL(src ?? '').pathname);
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('image/jpeg');
+});
+
 test('dados estruturados da pessoa são JSON válido', async ({ page }) => {
   await page.goto('/');
   const raw = await page.locator('script[type="application/ld+json"]').textContent();

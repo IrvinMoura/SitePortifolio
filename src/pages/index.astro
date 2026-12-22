@@ -25,12 +25,12 @@ const services = [
   {
     kanji: '弐',
     title: 'Automações',
-    text: 'Analiso o processo de ponta a ponta para encontrar onde estão o retrabalho, as tarefas repetitivas e os pontos em que a informação se perde. A partir desse diagnóstico, defino a *automação de maior impacto* na operação: integrar sistemas, eliminar digitação manual ou disparar avisos no momento certo.',
+    text: 'Encontro onde estão o retrabalho e a digitação repetida e *automatizo essa parte*. Por exemplo: o pedido que chega por formulário entra direto no sistema e a equipe recebe o aviso na hora.',
   },
   {
     kanji: '参',
     title: 'Sistemas',
-    text: 'Desenvolvo sistemas web *sob medida* para centralizar a operação: cadastro de clientes, gestão de pedidos, controle de estoque e painéis com os indicadores do negócio. Cada sistema segue as regras e o fluxo de trabalho da empresa, com acesso pelo navegador, de qualquer lugar.',
+    text: 'Desenvolvo sistemas web *sob medida*, que seguem as regras da empresa e abrem no navegador. Por exemplo: agenda, cadastro de clientes e um painel com os números do mês no mesmo lugar.',
   },
 ];
 
@@ -138,10 +138,7 @@ const steps = [
 
   {memoriais.length > 0 && (
     <Scene id="projetos" kanji="一" title="Projetos" first>
-      <p class="intro muted">
-        Atravesse um portão para abrir o projeto no ar. Os próximos entram aqui, cada um atrás do
-        seu portão.
-      </p>
+      <p class="intro muted">Atravesse um portão para abrir o projeto no ar.</p>
       <ProjectGates entries={memoriais} />
     </Scene>
   )}
@@ -170,13 +167,8 @@ const steps = [
       <h3 class="kicker" id="etapas">
         Como um projeto anda
       </h3>
-      <p class="kicker" aria-hidden="true">
-        Role para o lado →
-      </p>
     </div>
-    {/* Faixa com rolagem própria: precisa de foco para rolar pelo teclado (I-14, WCAG 2.1.1). */}
-    {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex */}
-    <ol class="strip" tabindex="0" aria-labelledby="etapas">
+    <ol class="strip" aria-labelledby="etapas">
       {steps.map((s) => (
         <li>
           <span class="k" lang="ja" aria-hidden="true">
@@ -197,8 +189,8 @@ const steps = [
     <div class="about">
       <div class="about-text">
         <p>
-          Sou Irvin Marques, programador baiano, formando em Ciência da Computação e apaixonado por
-          tecnologia e pela cultura japonesa, que inspira a estética deste site.
+          Sou Irvin Marques, programador baiano e formando em Ciência da Computação. A cultura
+          japonesa, da qual sou apaixonado, inspira a estética deste site.
         </p>
         <!-- prettier-ignore -->
         <p class="muted">Se o seu negócio ainda depende de planilha, papel ou mensagem de WhatsApp para funcionar, <strong class="mark">eu vou ajudar</strong> a transformar essa rotina em uma ferramenta simples, <strong class="mark">feita sob medida</strong>.</p>
@@ -350,13 +342,8 @@ const steps = [
     font-size: 0.98rem;
   }
 
-  /* emaki horizontal: as etapas desenrolam para o lado (I-14, scroll nativo) */
+  /* as cinco etapas à vista: lado a lado no desktop, em lista vertical nas telas menores */
   .strip-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 1rem;
     margin-top: 4rem;
     margin-bottom: 1rem;
   }
@@ -365,29 +352,47 @@ const steps = [
   }
   .strip {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(17rem, 24rem);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
     list-style: none;
-    padding: 0 0 1rem;
+    padding: 0;
     border-top: 1px solid var(--ink);
-    scrollbar-color: var(--accent) var(--rule);
-  }
-  .strip:focus-visible {
-    outline-offset: 6px;
   }
   .strip li {
     display: grid;
-    gap: 0.6rem;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0.4rem 0;
     align-content: start;
-    scroll-snap-align: start;
-    padding: 1.6rem 1.6rem 1.6rem 0;
-    margin-right: 1.6rem;
-    border-right: 1px dashed var(--rule);
+    padding-block: 1.4rem;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .strip li > * {
+    grid-column: 2;
   }
   .strip .k {
-    font-size: 2.4rem;
+    grid-area: 1 / 1;
+    font-size: 2rem;
+  }
+  @media (min-width: 64rem) {
+    .strip {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      column-gap: 1.5rem;
+    }
+    .strip li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.6rem;
+      padding-block: 1.6rem;
+      border-bottom: 0;
+    }
+    .strip li + li {
+      padding-left: 1.5rem;
+      border-left: 1px dashed var(--rule);
+    }
+    .strip li > *,
+    .strip .k {
+      grid-area: auto;
+    }
+    .strip .k {
+      font-size: 2.4rem;
+    }
   }
   .strip h4 {
     font-family: var(--font-brush);

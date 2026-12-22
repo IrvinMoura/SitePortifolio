@@ -39,11 +39,24 @@ jobs:
         run: npm run test:e2e
       - name: Lighthouse (orçamentos)
         run: npm run lhci
+      # Mostra na página do CI qual orçamento estourou, sem precisar baixar o relatório.
+      - name: Orçamentos estourados
+        if: failure() && hashFiles('.lighthouseci/assertion-results.json') != ''
+        run: |
+          node -e '
+            const results = require("./.lighthouseci/assertion-results.json");
+            for (const r of results.filter((r) => !r.passed)) {
+              const audit = [r.auditId, r.auditProperty].flat().filter(Boolean).join(".") || r.name;
+              console.log(`::error title=Lighthouse::${r.url} ${audit}: ${r.actual} (limite ${r.operator} ${r.expected})`);
+            }
+          '
       - name: Relatórios
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: relatorios
+          # .lighthouseci começa com ponto: sem isto o relatório fica de fora
+          include-hidden-files: true
           path: |
             playwright-report/
             .lighthouseci/

@@ -10,17 +10,29 @@ test('página inicial tem a abertura e as cenas um a quatro na ordem', async ({ 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Irvin Marques');
 });
 
-test('o portão do projeto leva direto ao site no ar', async ({ page }) => {
-  // O destino é externo: a navegação é interceptada para o teste não depender da rede.
-  await page.route('https://irvinmarques.vercel.app/**', (route) =>
-    route.fulfill({ contentType: 'text/html', body: '<title>destino</title>' }),
-  );
+const PROJECTS = [
+  { title: 'Amélie Saúde', url: 'https://amelie-saude.vercel.app' },
+  { title: 'Este site', url: 'https://irvinmarques.vercel.app' },
+];
+
+test('os projetos aparecem do mais recente para o mais antigo', async ({ page }) => {
   await page.goto('/');
-  const work = page.locator('#projetos a[data-gate]').first();
-  await expect(work).toHaveAttribute('href', 'https://irvinmarques.vercel.app');
-  await work.click();
-  await expect(page).toHaveURL('https://irvinmarques.vercel.app/');
+  await expect(page.locator('#projetos h3')).toHaveText(PROJECTS.map((p) => p.title));
 });
+
+for (const [index, { title, url }] of PROJECTS.entries()) {
+  test(`o portão de ${title} leva direto ao site no ar`, async ({ page }) => {
+    // O destino é externo: a navegação é interceptada para o teste não depender da rede.
+    await page.route(`${url}/**`, (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<title>destino</title>' }),
+    );
+    await page.goto('/');
+    const work = page.locator('#projetos a[data-gate]').nth(index);
+    await expect(work).toHaveAttribute('href', url);
+    await work.click();
+    await expect(page).toHaveURL(`${url}/`);
+  });
+}
 
 test('miniatura do projeto carrega dentro do portão', async ({ page }) => {
   await page.goto('/');

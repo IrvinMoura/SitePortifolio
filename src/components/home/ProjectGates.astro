@@ -5,6 +5,8 @@ import type { CollectionEntry } from 'astro:content';
 import { STATUS_LABELS, memorialNumber } from '../../lib/content';
 import NatureBadge from '../memorial/NatureBadge.astro';
 import ToriiGate from './ToriiGate.astro';
+import amelieSaude from '../../assets/memoriais/amelie-saude.png';
+import amelieSaudeMobile from '../../assets/memoriais/amelie-saude-mobile.png';
 import esteSite from '../../assets/memoriais/este-site.png';
 import esteSiteMobile from '../../assets/memoriais/este-site-mobile.png';
 
@@ -17,6 +19,11 @@ interface Props {
 const { entries } = Astro.props;
 
 const THUMBS: Record<string, { wide: ImageMetadata; tall: ImageMetadata; alt: string }> = {
+  'amelie-saude': {
+    wide: amelieSaude,
+    tall: amelieSaudeMobile,
+    alt: 'Captura da página inicial do site da Amélie Saúde: recepção com painéis de madeira e o título “Saúde mental e bem-estar, num só lugar”.',
+  },
   'este-site': {
     wide: esteSite,
     tall: esteSiteMobile,

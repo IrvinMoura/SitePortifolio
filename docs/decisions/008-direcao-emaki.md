@@ -16,5 +16,5 @@
 **Consequências:**
 - Saem a figura-assinatura Fig. 0 (I-08) e a grade com notas de margem na home; o template de memorial mantém índice, notas e ficha técnica, com a pele nova.
 - Entram as interações I-11 a I-14 de [INTERACTIONS.md](../INTERACTIONS.md). Elas somam um script pequeno em todas as páginas; o orçamento "0 KB próprios em página sem ilha" passa a aceitar copiar, tinta, eixo do rolo e pergaminho.
-- O pergaminho com a foto (makimono, I-15) entra com um espaço reservado ("Sua foto aqui") até existir a foto real. É uma exceção à regra de não publicar espaço reservado, aprovada pelo Irvin em 21/10/2026.
+- O pergaminho com a foto (makimono, I-15) entra com um espaço reservado ("Sua foto aqui") até existir a foto real. É uma exceção à regra de não publicar espaço reservado, aprovada pelo Irvin em 21/10/2026. **Encerrada em 22/12/2026** a pedido do Irvin: o pergaminho sai da home e volta com a foto real.
 - O texto do Memorial 001 que descreve a direção visual precisa ser revisto na fase 6.

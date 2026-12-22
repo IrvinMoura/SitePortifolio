@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import Button from '../components/base/Button.astro';
 import ContactBlock from '../components/base/ContactBlock.astro';
-import Makimono from '../components/home/Makimono.astro';
 import PersonSchema from '../components/base/PersonSchema.astro';
 import ProjectGates from '../components/home/ProjectGates.astro';
 import Scene from '../components/home/Scene.astro';
@@ -186,16 +185,14 @@ const steps = [
   </Scene>
 
   <Scene id="sobre" kanji="三" title="O pintor da obra">
-    <div class="about">
-      <div class="about-text">
-        <p>
-          Sou Irvin Marques, programador baiano e formando em Ciência da Computação. A cultura
-          japonesa, da qual sou apaixonado, inspira a estética deste site.
-        </p>
-        <!-- prettier-ignore -->
-        <p class="muted">Se o seu negócio ainda depende de planilha, papel ou mensagem de WhatsApp para funcionar, <strong class="mark">eu vou ajudar</strong> a transformar essa rotina em uma ferramenta simples, <strong class="mark">feita sob medida</strong>.</p>
-      </div>
-      <Makimono />
+    {/* O pergaminho com a foto (Makimono, I-15) volta aqui quando a foto real existir. */}
+    <div class="about-text">
+      <p>
+        Sou Irvin Marques, programador baiano e formando em Ciência da Computação. A cultura
+        japonesa, da qual sou apaixonado, inspira a estética deste site.
+      </p>
+      <!-- prettier-ignore -->
+      <p class="muted">Se o seu negócio ainda depende de planilha, papel ou mensagem de WhatsApp para funcionar, <strong class="mark">eu vou ajudar</strong> a transformar essa rotina em uma ferramenta simples, <strong class="mark">feita sob medida</strong>.</p>
     </div>
   </Scene>
 
@@ -416,28 +413,10 @@ const steps = [
     color: var(--ink-muted);
   }
 
-  /* texto à esquerda, pergaminho à direita; abaixo de 40rem, um embaixo do outro */
-  .about {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
-    gap: 2rem 3rem;
-    align-items: center;
-  }
   .about-text {
     max-width: 38rem;
   }
   .about-text p + p {
     margin-top: 1em;
-  }
-  @media (min-width: 40.01rem) {
-    /* espaço para o rolo aberto e o botão Enrolar caberem dentro da cena */
-    .about {
-      margin-bottom: 4.5rem;
-    }
-  }
-  @media (max-width: 40rem) {
-    .about {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

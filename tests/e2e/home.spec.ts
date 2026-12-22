@@ -77,8 +77,15 @@ test('no celular o menu abre pelo botão e fecha ao escolher uma opção ou com 
   await expect(toggle).toBeFocused();
 });
 
-test('pergaminho do Sobre abre sozinho quando entra na tela', async ({ page }) => {
+test('a home não mostra espaço reservado de foto', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('.makimono')).toHaveCount(0);
+  await expect(page.getByText('Sua foto aqui')).toHaveCount(0);
+});
+
+// Enquanto não há foto real, o pergaminho só existe na página interna de componentes.
+test('pergaminho abre sozinho quando entra na tela', async ({ page }) => {
+  await page.goto('/interno/componentes');
   const roll = page.locator('.makimono');
   const paper = page.locator('#maki-paper');
   await expect(roll).toHaveAttribute('data-open', 'false');
@@ -91,7 +98,7 @@ test('pergaminho do Sobre abre sozinho quando entra na tela', async ({ page }) =
 test('sem JavaScript o pergaminho aparece aberto', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('/');
+  await page.goto('/interno/componentes');
   expect((await page.locator('#maki-paper').boundingBox())?.height ?? 0).toBeGreaterThan(200);
   await context.close();
 });

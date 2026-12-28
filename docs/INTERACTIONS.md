@@ -24,6 +24,8 @@
 
 ## Inventário
 
+> Desde o [ADR 010](decisions/010-mundo-pintado.md) a home usa I-23 a I-27, além do menu do celular (I-19) e das âncoras (I-17). I-11, I-12, I-16, I-18, I-20 e I-21 seguem nas páginas legais e na 404; I-13 e I-22 saíram.
+
 | ID | Interação | Gatilho | Comportamento | Técnica | Teclado / toque | Reduced motion | Sem JS / sem suporte | Fase |
 |---|---|---|---|---|---|---|---|---|
 | I-01 | Transição entre páginas | Navegação interna (Sobre, Registro) | Cross-fade | View Transitions cross-document (`@view-transition`) | n/a | Troca instantânea | Navegação normal (Firefox ainda sem suporte) | MVP |
@@ -48,6 +50,11 @@
 | I-22 | Pinceladas em destaque | Trecho marcado entra na tela | Uma pincelada vermelha (`--accent`, opacidade 0,45) se pinta por baixo de palavras-chave, da esquerda para a direita, devagar e depois do texto: espera 600 ms e leva 1,6 s (`clip-path`). O texto marcado fica na cor de tinta principal. Com a abertura (I-21), espera ela sumir | `<strong class="mark">` + `::before` com máscara SVG; classe `.inked` via IntersectionObserver | n/a | Pincelada já pintada | Pincelada já pintada | MVP ✅ |
 | I-19 | Menu sanduíche no celular | Clique no botão de três traços (telas < 48rem) | Os traços viram um X; o painel do menu se desenrola de cima para baixo (`clip-path`, `--dur-base`) e as opções entram uma a uma (fade + 8 px, 40 ms entre elas). Fecha ao escolher uma opção, com Esc ou com clique fora | Botão + classe `.open`; CSS (`clip-path`, `opacity`, `transform`) | Botão nativo com `aria-expanded` e `aria-controls`; Esc fecha e devolve o foco ao botão | Abre e fecha sem transição | Opções do menu em linha abaixo da logo, sem botão | MVP ✅ |
 | I-18 | Voltar ao topo | Rodapé entra na viewport (fim da página) | Botão redondo no tom do papel, com contorno e seta vermelhos, sobe e cresce suavemente no canto inferior direito (fade + translate/scale, `--dur-slow`; some em `--dur-fast`) e leva ao topo com a rolagem do I-17; some ao subir | Link `#topo` + classe via IntersectionObserver | Link nativo, focável; fica visível enquanto tem foco | Aparece sem transição | Link "Voltar ao topo" no fim do rodapé | MVP ✅ |
+| I-23 | **Travessia do torii** (home) | Rolagem da abertura | A câmera atravessa o portão conforme a página rola, com inércia curta; parada, a água e os pássaros se movem de leve | WebGL2 em `<canvas>` fixo; rolagem nativa; no máximo 3 quadros na fila da placa | Rola com teclado e toque; botão "Pausar animações" sempre à mão | Imagem parada da cena | Imagem parada (sem WebGL, contexto perdido ou menos de ~14 quadros/s) | ADR 010 ✅ |
+| I-24 | Pintura em cinco momentos (home, Percurso) | Rolagem da seção | Um kakejiku se desenrola e o pincel pinta a paisagem enquanto os cinco momentos se alternam | WebGL2 + `position: sticky` | Rola com teclado e toque | Pintura pronta e os cinco momentos em lista | Igual | ADR 010 ✅ |
+| I-25 | Mar da Bahia (home, Contato) | Rolagem do fim da página | O sol desce no mar, com saveiro e coqueiros | Mesmo canvas do I-23 | Igual ao I-23 | Imagem parada | Imagem parada | ADR 010 ✅ |
+| I-26 | Títulos, figuras e capturas (home) | Elemento entra na tela | Títulos pintados uma vez (1,25 s); figuras com movimento leve só enquanto visíveis; faixas de papel descobrem a captura do projeto | `mask`, `transform` e `clip-path` | n/a | Tudo pronto desde o início | Tudo visível | ADR 010 ✅ |
+| I-27 | Ondas na água (home) | Mouse ou toque sobre a água | Círculos se abrem no ponto tocado | Uniformes do shader, no máximo 6 ondas | Decorativa | Não existe | Não existe | ADR 010 ✅ |
 
 ## Especificação: figura-assinatura (I-08, removida)
 > Mantida como histórico. Saiu da home com a direção Emaki ([ADR 008](decisions/008-direcao-emaki.md)).

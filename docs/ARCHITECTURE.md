@@ -44,12 +44,13 @@ MDX (conteúdo) ──► Astro build (SSG) ──► HTML/CSS estático + ilhas
 │  ├─ content.config.ts      schemas Zod das collections
 │  ├─ components/
 │  │  ├─ base/               Button, SkipLink, InkScript, SmokeBackground…
-│  │  ├─ home/               Scene, ProjectGates, ToriiGate, Makimono
+│  │  ├─ home/               Makimono (fora da home até a foto real existir)
 │  │  ├─ memorial/           NatureBadge
 │  │  └─ islands/            componentes React interativos (figuras)
 │  ├─ layouts/               BaseLayout
 │  ├─ pages/                 rotas (ver abaixo)
-│  ├─ styles/                base.css (camadas), tokens.css, layout.css, typography.css
+│  ├─ styles/                base.css (camadas), tokens.css, layout.css, typography.css; home.css só da home
+│  ├─ scripts/emaki/         motor da home em WebGL2 e menu do celular (ADR 010); arte em public/emaki/
 │  ├─ i18n/                  strings de UI (pt-BR agora, en depois)
 │  └─ lib/                   utilitários puros (testados com Vitest)
 └─ tests/

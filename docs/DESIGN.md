@@ -50,13 +50,12 @@ Regras: o vermelho é o selo, não o fundo: aparece no selo, no botão principal
 - **Eixo do rolo (jiku)**: barra de progresso na lateral, com o kanji da cena atual.
 
 ## Componentes
+A home não usa estes componentes: tem marcação, estilo (`src/styles/home.css`) e motor próprios, ver [ADR 010](decisions/010-mundo-pintado.md).
+
 Visíveis juntos em `/interno/componentes` (só em `npm run dev` e no build de teste).
 
 | Componente | Arquivo | Responsabilidade |
 |---|---|---|
-| `Scene` | `home/Scene.astro` | Cena da home: kanji, título pintado e conteúdo |
-| `ProjectGates` | `home/ProjectGates.astro` | Projetos atrás do portão torii; não renderiza nada se vazio |
-| `ToriiGate` | `home/ToriiGate.astro` | Desenho do portão (largo e alto) com o número do projeto |
 | `Makimono` | `home/Makimono.astro` | Pergaminho do Sobre que desenrola a foto; fora da home até a foto real existir |
 | `InkScript` | `base/InkScript.astro` | Tinta dos títulos `.brush` e eixo do rolo |
 | `SmokeBackground` | `base/SmokeBackground.astro` | Fumaça no fundo que segue o mouse |

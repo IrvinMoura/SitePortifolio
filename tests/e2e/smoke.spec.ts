@@ -27,7 +27,8 @@ test('o primeiro Tab foca o link "Pular para o conteúdo"', async ({ page }) => 
 
 test('cada projeto na home declara a sua natureza', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#projetos').getByText('Projeto próprio')).toBeVisible();
+  await expect(page.locator('#projetos').getByText('Demonstrativo')).toBeVisible();
+  await expect(page.locator('#projetos').getByText('Acadêmico')).toHaveCount(2);
 });
 
 test('não existem páginas de memorial', async ({ page }) => {
@@ -40,7 +41,7 @@ test('não existem páginas de memorial', async ({ page }) => {
 test('conteúdo visível com movimento reduzido', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('h1 .w').first()).toHaveCSS('opacity', '1');
+  await expect(page.locator('h1 .tinta').first()).toHaveCSS('opacity', '1');
 });
 
 test('títulos visíveis sem JavaScript', async ({ browser }) => {
@@ -48,7 +49,7 @@ test('títulos visíveis sem JavaScript', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.locator('h1')).toBeVisible();
-  await expect(page.locator('#h-contato')).toBeVisible();
+  await expect(page.locator('#contato h2')).toBeVisible();
   await context.close();
 });
 

@@ -1,422 +1,414 @@
 ---
 import { getCollection } from 'astro:content';
-import Button from '../components/base/Button.astro';
-import ContactBlock from '../components/base/ContactBlock.astro';
+import { Font } from 'astro:assets';
 import PersonSchema from '../components/base/PersonSchema.astro';
-import ProjectGates from '../components/home/ProjectGates.astro';
-import Scene from '../components/home/Scene.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { publishedFirst } from '../lib/content';
+import SeoHead from '../components/base/SeoHead.astro';
+import { NATURE_LABELS, publishedFirst } from '../lib/content';
 import { SITE } from '../lib/site';
+import { fude, maskTitulo, noren, shishi, soroban } from '../scripts/emaki/figures.js';
+import '../styles/home.css';
 
-const memoriais = publishedFirst(await getCollection('memoriais'), {
-  includeDrafts: import.meta.env.DEV,
-});
-
-// Textos aprovados no protótipo Emaki (ADR 008). Trechos entre *asteriscos* ganham a pincelada de
-// destaque (INTERACTIONS I-22).
-const services = [
-  {
-    kanji: '壱',
-    title: 'Sites',
-    text: '*Desenvolvo sites* a partir da identidade e dos objetivos de cada negócio, com atenção ao desempenho no celular, à presença nas buscas do Google e a caminhos claros para o visitante entrar em contato.',
-  },
-  {
-    kanji: '弐',
-    title: 'Automações',
-    text: 'Encontro onde estão o retrabalho e a digitação repetida e *automatizo essa parte*. Por exemplo: o pedido que chega por formulário entra direto no sistema e a equipe recebe o aviso na hora.',
-  },
-  {
-    kanji: '参',
-    title: 'Sistemas',
-    text: 'Desenvolvo sistemas web *sob medida*, que seguem as regras da empresa e abrem no navegador. Por exemplo: agenda, cadastro de clientes e um painel com os números do mês no mesmo lugar.',
-  },
-];
-
-const steps = [
-  {
-    kanji: '一',
-    title: 'Conversa',
-    text: 'Você me conta como o trabalho acontece hoje. Eu faço muitas perguntas.',
-    out: 'Um resumo do que entendi e do que proponho.',
-  },
-  {
-    kanji: '二',
-    title: 'Combinado',
-    text: 'O que vou fazer, em quanto tempo e o que fica de fora, tudo por escrito.',
-    out: 'Escopo e prazo.',
-  },
-  {
-    kanji: '三',
-    title: 'Versões',
-    text: 'A cada etapa você testa uma versão funcionando, com os seus próprios dados.',
-    out: 'Acesso para testar.',
-  },
-  {
-    kanji: '四',
-    title: 'Entrega',
-    text: 'Coloco no ar, mostro como usar e entrego o código.',
-    out: 'O sistema funcionando e o código.',
-  },
-  {
-    kanji: '五',
-    title: 'Depois',
-    text: 'Corrijo o que aparecer no uso real. Melhorias novas a gente combina.',
-    out: 'Suporte combinado na proposta.',
-  },
-];
+const projects = publishedFirst(await getCollection('memoriais'));
+const featured = projects.find((p) => p.data.featured);
+const others = projects.filter((p) => p !== featured);
 ---
 
-<BaseLayout>
-  <PersonSchema slot="head" />
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121319" />
+    <!-- Antes da pintura: só quem aceita movimento recebe a versão animada (docs/INTERACTIONS.md, I-23). -->
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anim');
+      }
+      // Resolve quando o navegador avisa que o primeiro texto foi pintado (ou em 1,5 s, se ele não avisar).
+      window.pintou = new Promise((ok) => {
+        setTimeout(ok, 1500);
+        try {
+          new PerformanceObserver(ok).observe({ type: 'paint', buffered: true });
+        } catch {
+          ok();
+        }
+      });
+    </script>
+    <SeoHead />
+    <PersonSchema />
+    <Font cssVariable="--font-brush" preload />
+    <Font cssVariable="--font-jp" />
+    <Font cssVariable="--font-sans" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-mono" />
+    <style is:inline set:html={`:root{--mask:url("${maskTitulo()}")}`}></style>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">
+      Pular para o conteúdo
+    </a>
+    <div class="fundo" aria-hidden="true">
+      <picture>
+        <source media="(max-aspect-ratio: 95/100)" srcset="/emaki/portao-alto.webp" />
+        <img src="/emaki/portao.webp" alt="" loading="lazy" />
+      </picture>
+      <canvas id="tela"></canvas>
+    </div>
+    <header class="top">
+      <a class="logo" href="#inicio" aria-label="Irvin Marques, início">
+        <img src="/emaki/logo-im.webp" width="64" height="64" alt="" />
+      </a>
+      <nav aria-label="Principal">
+        <button class="menu" aria-expanded="false" aria-controls="menu">
+          <span class="so-leitor">Menu</span>
+          <i></i>
+          <i></i>
+        </button>
+        <ul id="menu">
+          <li>
+            <a href="#experiencia">Experiência</a>
+          </li>
+          <li>
+            <a href="#projetos">Projetos</a>
+          </li>
+          <li>
+            <a href="#percurso">Percurso</a>
+          </li>
+          <li>
+            <a href="#sobre">Sobre</a>
+          </li>
+          <li>
+            <a href="#contato">Contato</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <button class="pausa" hidden>
+      <i aria-hidden="true"></i>
+      <span>Pausar animações</span>
+    </button>
+    <main id="conteudo">
+      <section class="hero" id="inicio">
+        <div class="palco">
+          <div class="hero-text">
+            <p class="kick">Desenvolvedor · Bahia, Brasil</p>
+            <h1 aria-label="Irvin Marques">
+              <span class="tinta" aria-hidden="true">
+                Irvin
+              </span>{' '}
+              <span class="tinta" aria-hidden="true">
+                Marques
+              </span>
+            </h1>
+            <p class="offer">Trabalho com APIs, dados e interfaces web.</p>
+            <div class="acts">
+              <a class="btn" href="#experiencia">
+                Ver experiência <span aria-hidden="true">↓</span>
+              </a>
+              <a class="btn line" href="https://github.com/IrvinMoura">
+                GitHub
+              </a>
+              <a class="btn line" href="https://www.linkedin.com/in/irvinmarques/">
+                LinkedIn
+              </a>
+            </div>
+          </div>
+          <p class="kick cue" aria-hidden="true">
+            Role para atravessar<i></i>
+          </p>
+        </div>
+      </section>
 
-  <section class="wrap hero" aria-labelledby="titulo" data-scene="序">
-    <svg class="wash" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <filter id="wash-f">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.009 0.02"
-            numOctaves="4"
-            seed="12"
-            result="t"
-          ></feTurbulence>
-          <feColorMatrix
-            in="t"
-            type="matrix"
-            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6"
-            result="a"
-          ></feColorMatrix>
-          <feComposite in="SourceGraphic" in2="a" operator="in"></feComposite>
-        </filter>
-        <radialGradient id="wash-g" cx="55%" cy="45%" r="55%">
-          <stop offset="0" stop-color="#fff"></stop>
-          <stop offset="1" stop-color="#000"></stop>
-        </radialGradient>
-        <mask id="wash-m">
-          <rect width="600" height="400" fill="url(#wash-g)"></rect>
-        </mask>
-      </defs>
-      <rect
-        class="wash-ink"
-        width="600"
-        height="400"
-        filter="url(#wash-f)"
-        mask="url(#wash-m)"
-      ></rect>
-    </svg>
-    <div>
-      <p class="kicker">Desenvolvedor · Bahia, Brasil</p>
-      <h1 class="display brush" id="titulo">
-        Irvin Marques
-      </h1>
-      <p class="lede">
-        Faço <strong class="mark">sites, automações e sistemas</strong> para negócios pequenos e
-        médios. Antes de escrever código, quero entender como o trabalho acontece hoje: quem faz o
-        quê, onde as coisas se perdem e o que toma tempo demais.
-      </p>
-      <div class="actions">
-        {memoriais.length > 0 && (
-          <Button href="#projetos">
-            Ver projetos{' '}
-            <span class="arr" aria-hidden="true">
-              ↓
+      <div class="rolo">
+        <section class="sec" id="experiencia">
+          <div class="head">
+            <span class="num" lang="ja" aria-hidden="true">
+              一
             </span>
-          </Button>
-        )}
-        <Button href={`mailto:${SITE.email}`} variant="secondary" arrow>
-          Mandar um e-mail
-        </Button>
+            <h2 class="h2">
+              <span class="tinta">Experiência</span>
+            </h2>
+          </div>
+          <ul class="rows">
+            <li class="row" data-view>
+              <h3>Dados</h3>
+              <Fragment set:html={soroban()} />
+              <div class="o">
+                <p class="kick">SEMOB · estágio · ago 2025 a ago 2026</p>
+                <p>
+                  Na Secretaria de Mobilidade Urbana de Feira de Santana, fiz um painel que lê as
+                  planilhas da frota de ônibus e calcula quilometragem, passageiros e receita por
+                  operadora.
+                </p>
+                <p class="kick">Python · pandas · Streamlit · Plotly</p>
+              </div>
+            </li>
+            <li class="row" data-view>
+              <h3>APIs</h3>
+              <Fragment set:html={shishi()} />
+              <div class="o">
+                <p class="kick">Softnew · API da MedNews</p>
+                <p>
+                  Trabalhei na refatoração de uma API médica: arquitetura modular, balanceamento de
+                  carga e execução segura de consultas SQL pesadas.
+                </p>
+                <p class="kick">API · SQL · load balancer · documentação</p>
+              </div>
+            </li>
+            <li class="row" data-view>
+              <h3>Web</h3>
+              <Fragment set:html={noren()} />
+              <div class="o">
+                <p class="kick">SEMOB · portal de linhas</p>
+                <p>
+                  Fiz um portal de linhas e itinerários de ônibus, com mapa interativo e uma área
+                  para desenhar as rotas, pensado para o celular dos fiscais.
+                </p>
+                <p class="kick">React · Next.js · TypeScript · PostgreSQL</p>
+              </div>
+            </li>
+          </ul>
+          <div class="usei">
+            <h3 class="kick">Também já usei</h3>
+            <ul>
+              <li>JavaScript</li>
+              <li>MySQL</li>
+              <li>Supabase</li>
+              <li>TensorFlow</li>
+              <li>OpenCV</li>
+              <li>Jest</li>
+              <li>n8n</li>
+              <li>Git</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="sec" id="projetos">
+          <div class="head">
+            <span class="num" lang="ja" aria-hidden="true">
+              二
+            </span>
+            <h2 class="h2">
+              <span class="tinta">Projetos</span>
+            </h2>
+          </div>
+          {featured && (
+            <article class="feat">
+              <div class="shots" data-view>
+                <div class="shot">
+                  <img
+                    src="/emaki/amelie-saude.webp"
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                    alt="Página inicial do site da Amélie Saúde: recepção com painéis de madeira e o título “Saúde mental e bem-estar, num só lugar”."
+                  />
+                </div>
+                <div class="phone">
+                  <img
+                    src="/emaki/amelie-saude-mobile.webp"
+                    loading="lazy"
+                    width="600"
+                    height="1022"
+                    alt="O mesmo site no celular."
+                  />
+                </div>
+              </div>
+              <div class="ficha">
+                <p class="kick nature">{NATURE_LABELS[featured.data.nature]}</p>
+                <h3>{featured.data.title}</h3>
+                <p>{featured.data.summary}</p>
+                <div class="meta kick">
+                  <span>{featured.data.role}</span>
+                  <span>{featured.data.stack.join(' · ')}</span>
+                </div>
+                <a class="btn" href={featured.data.links.demo}>
+                  Abrir o site <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          )}
+          {others.map(({ data }) => (
+            <a class="other so" href={data.links.demo ?? data.links.repo}>
+              <span class="txt">
+                <strong>{data.title}</strong>
+                <span>{data.summary}</span>
+              </span>
+              <span class="kick">
+                {NATURE_LABELS[data.nature]} · {data.links.demo ? 'site' : 'código'} ↗
+              </span>
+            </a>
+          ))}
+        </section>
+
+        <section class="paint" id="percurso">
+          <div class="in">
+            <div class="lado">
+              <div class="head">
+                <span class="num" lang="ja" aria-hidden="true">
+                  三
+                </span>
+                <h2 class="h2">
+                  <span class="tinta">O caminho até aqui</span>
+                </h2>
+              </div>
+              <div class="bar" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+              <ol class="steps">
+                <li class="on">
+                  <p class="kick">Fev 2023</p>
+                  <h3>Faculdade</h3>
+                  <p>
+                    Entro em Ciência da Computação na UNIFACS, em Feira de Santana, no turno da
+                    noite.
+                  </p>
+                  <p class="get">
+                    <b class="kick">Formação</b>Bacharelado, com conclusão em dezembro de 2026.
+                  </p>
+                </li>
+                <li>
+                  <p class="kick">Mai 2025</p>
+                  <h3>Redes neurais</h3>
+                  <p>
+                    Treino um classificador de imagens e fico em primeiro lugar em uma competição
+                    acadêmica.
+                  </p>
+                  <p class="get">
+                    <b class="kick">Ferramentas</b>Python e TensorFlow.
+                  </p>
+                </li>
+                <li>
+                  <p class="kick">Ago 2025</p>
+                  <h3>Estágio</h3>
+                  <p>Entro na SEMOB e faço o painel com os relatórios da frota de ônibus.</p>
+                  <p class="get">
+                    <b class="kick">Ferramentas</b>Python, pandas e Streamlit.
+                  </p>
+                </li>
+                <li>
+                  <p class="kick">Jun 2026</p>
+                  <h3>Portal</h3>
+                  <p>Faço o portal de linhas e itinerários, com mapa e desenho de rotas.</p>
+                  <p class="get">
+                    <b class="kick">Ferramentas</b>React, Next.js e PostgreSQL.
+                  </p>
+                </li>
+                <li>
+                  <p class="kick">Nov 2026</p>
+                  <h3>InMotion</h3>
+                  <p>Em grupo, entrego um programa que controla jogos com o movimento do corpo.</p>
+                  <p class="get">
+                    <b class="kick">Ferramentas</b>Python, MediaPipe e OpenCV.
+                  </p>
+                </li>
+              </ol>
+            </div>
+            <div class="kake" aria-hidden="true">
+              <svg class="cordao" viewBox="0 0 200 40">
+                <path d="M18 40L100 5l82 35" />
+                <circle cx="100" cy="5" r="4" />
+              </svg>
+              <div class="vara"></div>
+              <div class="seda">
+                <div class="folha">
+                  <img
+                    src="/emaki/pintura-final.webp"
+                    loading="lazy"
+                    width="800"
+                    height="1000"
+                    alt=""
+                  />
+                  <canvas id="obra"></canvas>
+                  <div class="selo">IM</div>
+                  <div class="carimbo"></div>
+                  <div class="mao">
+                    <Fragment set:html={fude()} />
+                  </div>
+                </div>
+              </div>
+              <div class="jiku"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec about" id="sobre">
+          <div class="lado">
+            <div class="head">
+              <span class="num" lang="ja" aria-hidden="true">
+                四
+              </span>
+              <h2 class="h2">
+                <span class="tinta">O pintor da obra</span>
+              </h2>
+            </div>
+            <p data-words>
+              Sou programador baiano, formando em Ciência da Computação pela UNIFACS. Passei um ano
+              em uma secretaria pública transformando planilhas da frota de ônibus em painéis.
+            </p>
+          </div>
+          <div class="enso" aria-hidden="true">
+            <div class="anel"></div>
+            <div class="giro">
+              <Fragment set:html={fude()} />
+            </div>
+          </div>
+        </section>
       </div>
-    </div>
-    <!-- O nome em katakana é ornamento: o mesmo nome já está no h1. -->
-    <p class="tate brush" lang="ja" aria-hidden="true">
-      アーヴィン・マルケス<small data-ink-skip>emaki · 絵巻</small>
-    </p>
-  </section>
 
-  {memoriais.length > 0 && (
-    <Scene id="projetos" kanji="一" title="Projetos" first>
-      <p class="intro muted">Atravesse um portão para abrir o projeto no ar.</p>
-      <ProjectGates entries={memoriais} />
-    </Scene>
-  )}
-
-  <Scene id="o-que-faco" kanji="二" title="O que eu faço">
-    <p class="intro muted">
-      Três tipos de trabalho, que muitas vezes aparecem juntos no mesmo projeto.
-    </p>
-    <ul class="scrolls">
-      {services.map((s) => (
-        <li class="kake">
-          <span class="k" lang="ja" aria-hidden="true">
-            {s.kanji}
-          </span>
-          <h3 class="brush">{s.title}</h3>
-          <p>
-            {s.text
-              .split('*')
-              .map((part, i) => (i % 2 ? <strong class="mark">{part}</strong> : part))}
-          </p>
-        </li>
-      ))}
-    </ul>
-
-    <div class="strip-head">
-      <h3 class="kicker" id="etapas">
-        Como um projeto anda
-      </h3>
-    </div>
-    <ol class="strip" aria-labelledby="etapas">
-      {steps.map((s) => (
-        <li>
-          <span class="k" lang="ja" aria-hidden="true">
-            {s.kanji}
-          </span>
-          <h4 class="brush">{s.title}</h4>
-          <p>{s.text}</p>
-          <p class="out">
-            <b>Você recebe</b>
-            {s.out}
-          </p>
-        </li>
-      ))}
-    </ol>
-  </Scene>
-
-  <Scene id="sobre" kanji="三" title="O pintor da obra">
-    {/* O pergaminho com a foto (Makimono, I-15) volta aqui quando a foto real existir. */}
-    <div class="about-text">
-      <p>
-        Sou Irvin Marques, programador baiano e formando em Ciência da Computação. A cultura
-        japonesa, da qual sou apaixonado, inspira a estética deste site.
-      </p>
-      <!-- prettier-ignore -->
-      <p class="muted">Se o seu negócio ainda depende de planilha, papel ou mensagem de WhatsApp para funcionar, <strong class="mark">eu vou ajudar</strong> a transformar essa rotina em uma ferramenta simples, <strong class="mark">feita sob medida</strong>.</p>
-    </div>
-  </Scene>
-
-  <Scene id="contato" kanji="四" title="Vamos conversar?">
-    <p class="intro">
-      Me conte em poucas linhas o que acontece hoje no seu negócio e o que você gostaria que
-      mudasse. Respondo por e-mail.
-    </p>
-    <ContactBlock />
-  </Scene>
-</BaseLayout>
-
-<style>
-  .hero {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2rem;
-    padding-block: clamp(2.5rem, 2rem + 4vw, 5rem) 3rem;
-  }
-  .wash {
-    position: absolute;
-    /* do 30% até a borda direita: passar dela criava rolagem horizontal na página */
-    top: -10%;
-    left: 30%;
-    width: 70%;
-    height: 110%;
-    max-width: none;
-    pointer-events: none;
-    opacity: 0.14;
-    z-index: -1;
-  }
-  .wash-ink {
-    fill: rgb(var(--wash));
-  }
-  /*
-   * Medidas que não dependem da fonte: quando a fonte de pincel ou a japonesa chega depois da
-   * primeira pintura, a de reserva (outra largura) não pode mudar a altura do título nem a
-   * largura da coluna do katakana, ou tudo abaixo pula (CLS no Lighthouse do CI).
-   * "Irvin Marques" cabe numa linha em Kaushan Script a partir de 320 px.
-   */
-  .hero h1 {
-    white-space: nowrap;
-    max-width: none;
-  }
-  .hero .lede {
-    margin-top: 1.6rem;
-  }
-  .tate {
-    align-self: start;
-    width: 3em;
-    line-height: 1.3;
-    writing-mode: vertical-rl;
-    font-family: var(--font-jp);
-    font-size: clamp(1.4rem, 1rem + 1.4vw, 2.2rem);
-    letter-spacing: 0.25em;
-    color: var(--ink-muted);
-  }
-  .tate small {
-    display: block;
-    margin-top: 0.8em;
-    font-family: var(--font-mono);
-    font-size: 0.45em;
-    letter-spacing: 0.3em;
-    color: var(--accent-ink);
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem 1rem;
-    margin-top: 2rem;
-  }
-  .arr {
-    transition: transform 0.25s var(--ease-spring);
-  }
-  .actions :global(a:hover) .arr {
-    transform: translateY(3px);
-  }
-  @media (max-width: 47.99rem) {
-    .hero {
-      grid-template-columns: 1fr;
-    }
-    /* no celular: duas linhas fixas, sem quebra que mude com a fonte */
-    .tate {
-      width: auto;
-      white-space: nowrap;
-      writing-mode: horizontal-tb;
-      letter-spacing: 0.1em;
-    }
-    .tate small {
-      margin-top: 0.4em;
-    }
-  }
-
-  .intro {
-    max-width: var(--measure);
-    margin-bottom: 2rem;
-  }
-
-  /* kakejiku: três rolos pendurados */
-  .scrolls {
-    display: grid;
-    gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    list-style: none;
-    padding: 0;
-  }
-  .kake {
-    position: relative;
-    display: grid;
-    gap: 0.9rem;
-    align-content: start;
-    padding: 2.2rem 1.6rem 2rem;
-    background: var(--paper-2);
-  }
-  .kake::before,
-  .kake::after {
-    content: '';
-    position: absolute;
-    left: -6px;
-    right: -6px;
-    height: 7px;
-    background: var(--ink);
-    opacity: 0.85;
-    border-radius: 4px;
-  }
-  .kake::before {
-    top: 0;
-  }
-  .kake::after {
-    bottom: 0;
-  }
-  .k {
-    font: 400 1.9rem/1 var(--font-jp);
-    color: var(--accent-ink);
-  }
-  .kake h3 {
-    font-size: 1.9rem;
-    line-height: 1.15;
-  }
-  .kake p {
-    color: var(--ink-muted);
-    font-size: 0.98rem;
-  }
-
-  /* as cinco etapas à vista: lado a lado no desktop, em lista vertical nas telas menores */
-  .strip-head {
-    margin-top: 4rem;
-    margin-bottom: 1rem;
-  }
-  .strip-head h3 {
-    font-weight: 400;
-  }
-  .strip {
-    display: grid;
-    list-style: none;
-    padding: 0;
-    border-top: 1px solid var(--ink);
-  }
-  .strip li {
-    display: grid;
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-    gap: 0.4rem 0;
-    align-content: start;
-    padding-block: 1.4rem;
-    border-bottom: 1px dashed var(--rule);
-  }
-  .strip li > * {
-    grid-column: 2;
-  }
-  .strip .k {
-    grid-area: 1 / 1;
-    font-size: 2rem;
-  }
-  @media (min-width: 64rem) {
-    .strip {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      column-gap: 1.5rem;
-    }
-    .strip li {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.6rem;
-      padding-block: 1.6rem;
-      border-bottom: 0;
-    }
-    .strip li + li {
-      padding-left: 1.5rem;
-      border-left: 1px dashed var(--rule);
-    }
-    .strip li > *,
-    .strip .k {
-      grid-area: auto;
-    }
-    .strip .k {
-      font-size: 2.4rem;
-    }
-  }
-  .strip h4 {
-    font-family: var(--font-brush);
-    font-weight: 400;
-    font-size: 1.55rem;
-    line-height: 1.15;
-  }
-  .strip p {
-    color: var(--ink-muted);
-    font-size: 0.95rem;
-  }
-  .strip .out {
-    color: var(--ink);
-    font-size: 0.9rem;
-  }
-  .out b {
-    display: block;
-    font: 400 0.68rem var(--font-mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-  }
-
-  .about-text {
-    max-width: 38rem;
-  }
-  .about-text p + p {
-    margin-top: 1em;
-  }
-</style>
+      <section class="end" id="contato">
+        <picture class="mar">
+          <source media="(max-aspect-ratio: 95/100)" srcset="/emaki/mar-alto.webp" />
+          <img src="/emaki/mar.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="palco">
+          <div class="fala">
+            <span class="num" lang="ja" aria-hidden="true">
+              五
+            </span>
+            <h2>
+              <span class="tinta">Vamos</span> <span class="tinta">conversar?</span>
+            </h2>
+            <p>
+              Me escreva por e-mail ou LinkedIn. Também mostro o código e conto como cada trabalho
+              foi feito.
+            </p>
+            <div class="acts">
+              <a class="btn" href={`mailto:${SITE.email}`}>
+                Enviar e-mail <span aria-hidden="true">→</span>
+              </a>
+              <a class="btn line" href="https://www.linkedin.com/in/irvinmarques/">
+                LinkedIn
+              </a>
+            </div>
+          </div>
+          <footer class="foot">
+            <span>{SITE.name}</span>
+            {SITE.profiles.map((p) => (
+              <a href={p.href} rel="me">
+                {p.label}
+              </a>
+            ))}
+            <a href="/privacidade">Privacidade</a>
+            <a href="/termos">Termos</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <script>
+      import '../scripts/emaki/menu.js';
+      import { arteDaAbertura } from '../scripts/emaki/arte.js';
+      // O texto vem primeiro: a arte e o motor só começam depois que ele está na tela.
+      pintou.then(() => {
+        arteDaAbertura();
+        // se o motor não chegar (rede caiu), a página fica inteira visível, sem animação
+        import('../scripts/emaki/rolo.js').catch(() =>
+          document.documentElement.classList.remove('anim'),
+        );
+      });
+    </script>
+  </body>
+</html>

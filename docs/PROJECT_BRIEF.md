@@ -11,13 +11,13 @@ O site é ao mesmo tempo **vitrine e prova**: a forma como foi construído demon
 
 | Público | O que precisa em 30 s | O que precisa em 5 min | Ação desejada |
 |---|---|---|---|
-| **Cliente empresarial** (PMEs, gestores, empreendedores) | Entender que problema você resolve, em linguagem de negócio | Ver como você trabalha e uma prova concreta | Conversar (e-mail / agenda) |
 | **Recrutador / tech lead** | Posicionamento e stack | Profundidade técnica, raciocínio, código | Abrir GitHub, LinkedIn, currículo; contatar |
+| **Cliente empresarial** (PMEs, gestores, empreendedores) | Entender que problema você resolve, em linguagem de negócio | Ver como você trabalha e uma prova concreta | Conversar (e-mail / agenda) |
 | **Comunidade dev** | Algo interessante para explorar | Decisões técnicas, figuras, changelog | Acompanhar, compartilhar |
 
 ## Objetivos
-1. Gerar conversas com potenciais clientes (freelance).
-2. Demonstrar competência técnica para oportunidades profissionais.
+1. Conseguir uma vaga CLT em desenvolvimento ([ADR 010](decisions/010-mundo-pintado.md)).
+2. Gerar conversas com potenciais clientes (freelance).
 3. Construir uma identidade própria que evolui junto com a carreira.
 
 **Critério de sucesso do lançamento:** em até 30 s, uma pessoa de fora sabe dizer o que o Irvin faz, para quem, e como falar com ele. Validar com 3 pessoas (1 não técnica).
@@ -28,7 +28,8 @@ O site é ao mesmo tempo **vitrine e prova**: a forma como foi construído demon
 Princípio: frases concretas e verificáveis. Nada de "apaixonado por tecnologia", "soluções inovadoras" e afins.
 
 ## Situação de partida
-- **Ainda não há projetos.** O site é lançado com o que é verdadeiro hoje e cresce de forma incremental ([ADR 006](decisions/006-lancamento-sem-projetos.md)).
+- Experiência real: estágio na SEMOB (ago/2025 a ago/2026) e API da MedNews, da Softnew. Projetos acadêmicos: InMotion e CIFAR-10.
+- Na origem **não havia projetos.** O site foi lançado com o que é verdadeiro hoje e cresce de forma incremental ([ADR 006](decisions/006-lancamento-sem-projetos.md)).
 - O primeiro estudo de caso é **o próprio site** (Memorial 001).
 - Os próximos projetos serão demonstrativos, escolhidos para cobrir os serviços oferecidos (ver [ROADMAP.md](ROADMAP.md)).
 
@@ -43,7 +44,7 @@ Princípio: frases concretas e verificáveis. Nada de "apaixonado por tecnologia
 ## Fora do escopo do MVP
 - Versão em inglês, `/lab`, `/notas` (artigos), RSS.
 - Backend, banco de dados, autenticação, CMS, formulário próprio.
-- 3D/WebGL, smooth scroll artificial, preloader.
+- Smooth scroll artificial, preloader. (3D/WebGL entrou na home pelo ADR 010.)
 
 ## Regras de honestidade (inegociáveis)
 1. Todo projeto tem **natureza** declarada: `cliente`, `academico`, `demonstrativo`, `proprio` (ex.: este site) ou `open-source`. Projetos e clientes fictícios precisam estar declarados como tal.

@@ -19,4 +19,13 @@ export default defineConfig([
   astro.configs['flat/recommended'],
   astro.configs['flat/jsx-a11y-recommended'],
   { files: ['**/*.tsx'], ...jsxA11y.configs.recommended },
+  {
+    // Motor da home (ADR 010): JS de navegador, com estilo compacto vindo do protótipo.
+    files: ['src/scripts/emaki/*.js'],
+    rules: {
+      'no-undef': 'off',
+      'no-cond-assign': 'off',
+      '@typescript-eslint/no-unused-expressions': 'off',
+    },
+  },
 ]);

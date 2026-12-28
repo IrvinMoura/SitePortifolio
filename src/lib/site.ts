@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Irvin Marques',
   jobTitle: 'Desenvolvedor',
   description:
-    'Irvin Marques, desenvolvedor: sites sob medida, automação de processos e sistemas para pequenos e médios negócios.',
+    'Irvin Marques, desenvolvedor na Bahia. Experiência com APIs, dados e interfaces web, projetos e contato.',
   locale: 'pt-BR',
   // Provisório: trocar por e-mail profissional quando houver domínio (docs/PROJECT_BRIEF.md).
   email: 'irvinmoura27@gmail.com',

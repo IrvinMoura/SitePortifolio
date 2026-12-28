@@ -3,7 +3,7 @@
 Orientações para agentes de IA (e pessoas) que trabalham neste repositório.
 
 ## O projeto
-Portfólio profissional de Irvin Marques, desenvolvedor independente. Conceito **Emaki** ([ADR 008](docs/decisions/008-direcao-emaki.md)): o site como rolo narrativo, com cenas numeradas em kanji, títulos pintados a pincel e projetos atrás de portões torii que abrem o site de cada projeto. Site estático em **Astro + TypeScript**, com **ilhas React** só onde há interação.
+Portfólio profissional de Irvin Marques, desenvolvedor independente. Conceito **Emaki** ([ADR 008](docs/decisions/008-direcao-emaki.md)): o site como rolo narrativo, com cenas numeradas em kanji e um mundo pintado em WebGL que o visitante atravessa ao rolar ([ADR 010](docs/decisions/010-mundo-pintado.md)). Público principal: recrutadores e tech leads. Site estático em **Astro + TypeScript**, com **ilhas React** só onde há interação.
 
 ## Leia antes de mudar algo
 | Se a tarefa envolve… | Leia |

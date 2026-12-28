@@ -15,7 +15,8 @@ export default defineConfig({
   output: 'static',
   // URLs sem barra final (/registro), uma por página: evita conteúdo duplicado. Ver vercel.json.
   trailingSlash: 'never',
-  build: { format: 'file' },
+  // Estilos embutidos no HTML: evita uma ida à rede antes do primeiro texto (LCP).
+  build: { format: 'file', inlineStylesheets: 'always' },
   integrations: [mdx(), react(), sitemap({ filter: (page) => !page.includes('/interno/') })],
   i18n: {
     defaultLocale: 'pt-BR',

@@ -13,3 +13,4 @@ Um arquivo por decisão: `NNN-titulo-curto.md`. Formato: **Contexto · Decisão 
 | [007](007-hospedagem-vercel.md) | Hospedagem na Vercel | Aceito |
 | [008](008-direcao-emaki.md) | Direção criativa "Emaki" | Aceito |
 | [009](009-projetos-direto-ao-site.md) | Projetos levam direto ao site, sem página de memorial | Aceito |
+| [010](010-mundo-pintado.md) | Home como mundo pintado em WebGL, voltada a recrutadores | Aceito |

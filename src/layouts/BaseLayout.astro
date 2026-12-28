@@ -7,12 +7,12 @@ import '../styles/typography.css';
 import BrushCursor from '../components/base/BrushCursor.astro';
 import InkScript from '../components/base/InkScript.astro';
 import IntroLoader from '../components/base/IntroLoader.astro';
+import SeoHead from '../components/base/SeoHead.astro';
 import SiteFooter from '../components/base/SiteFooter.astro';
 import SmokeBackground from '../components/base/SmokeBackground.astro';
 import SiteHeader from '../components/base/SiteHeader.astro';
 import SkipLink from '../components/base/SkipLink.astro';
 import { SITE } from '../lib/site';
-import { canonicalPath } from '../lib/url';
 
 interface Props {
   title?: string;
@@ -20,11 +20,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description = SITE.description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.name}` : SITE.name;
-const canonical = new URL(canonicalPath(Astro.url.pathname), Astro.site);
-// Prévia do link no WhatsApp, LinkedIn etc.; precisa de URL absoluta.
-const ogImage = new URL('/og.jpg', Astro.site);
+const { title, description, noindex } = Astro.props;
 ---
 
 <!doctype html>
@@ -48,30 +44,7 @@ const ogImage = new URL('/og.jpg', Astro.site);
         // sem sessionStorage (modo privado restrito): segue sem abertura
       }
     </script>
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Irvin Marques, desenvolvedor: sites, automações e sistemas."
-    />
-    <meta name="twitter:card" content="summary_large_image" />
+    <SeoHead title={title} description={description} noindex={noindex} />
     <slot name="head" />
 
     <Font cssVariable="--font-brush" preload />

@@ -252,8 +252,8 @@ function iniciar() {
         ease(part(q, 0.83, 0.97)),
         0,
       ],
-      n = Math.min(4, Math.floor(track(paint) * 5));
-    bars.forEach((b, i) => set(b, '--f', clamp(q * 5 - i)));
+      n = Math.min(items.length - 1, Math.floor(track(paint) * items.length));
+    bars.forEach((b, i) => set(b, '--f', clamp(q * bars.length - i)));
     if (n !== step) {
       items.forEach((e, i) => {
         e.classList.toggle('on', i === n);

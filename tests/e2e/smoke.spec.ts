@@ -28,7 +28,7 @@ test('o primeiro Tab foca o link "Pular para o conteúdo"', async ({ page }) => 
 test('cada projeto na home declara a sua natureza', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#projetos').getByText('Demonstrativo')).toBeVisible();
-  await expect(page.locator('#projetos').getByText('Acadêmico')).toHaveCount(2);
+  await expect(page.locator('#projetos').getByText('Acadêmico')).toHaveCount(1);
 });
 
 test('não existem páginas de memorial', async ({ page }) => {

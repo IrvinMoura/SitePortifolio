@@ -13,7 +13,6 @@ test('página inicial tem a abertura e as cinco cenas na ordem', async ({ page }
 const PROJECTS = [
   { title: 'Amélie Saúde', url: 'https://amelie-saude.vercel.app' },
   { title: 'InMotion', url: 'https://github.com/IrvinMoura/InMotion' },
-  { title: 'Classificador CIFAR-10', url: 'https://github.com/IrvinMoura/IA-CIFAR10' },
 ];
 
 test('os projetos levam direto ao site ou ao código', async ({ page }) => {
@@ -180,9 +179,9 @@ test('títulos pintados mantêm o texto inteiro', async ({ page }) => {
   await expect(page.locator('#sobre h2')).toHaveText('O pintor da obra');
 });
 
-test('o percurso é uma lista de cinco momentos', async ({ page }) => {
+test('o percurso é uma lista de quatro momentos', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#percurso ol > li')).toHaveCount(5);
+  await expect(page.locator('#percurso ol > li')).toHaveCount(4);
 });
 
 test('a home cabe na tela em todas as larguras', async ({ page }) => {

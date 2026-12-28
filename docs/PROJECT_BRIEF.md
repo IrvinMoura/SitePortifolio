@@ -28,7 +28,7 @@ O site é ao mesmo tempo **vitrine e prova**: a forma como foi construído demon
 Princípio: frases concretas e verificáveis. Nada de "apaixonado por tecnologia", "soluções inovadoras" e afins.
 
 ## Situação de partida
-- Experiência real: estágio na SEMOB (ago/2025 a ago/2026) e API da MedNews, da Softnew. Projetos acadêmicos: InMotion e CIFAR-10.
+- Experiência real: estágio na SEMOB (ago/2025 a ago/2026) e API da MedNews, da Softnew. Projeto acadêmico: InMotion.
 - Na origem **não havia projetos.** O site foi lançado com o que é verdadeiro hoje e cresce de forma incremental ([ADR 006](decisions/006-lancamento-sem-projetos.md)).
 - O primeiro estudo de caso é **o próprio site** (Memorial 001).
 - Os próximos projetos serão demonstrativos, escolhidos para cobrir os serviços oferecidos (ver [ROADMAP.md](ROADMAP.md)).

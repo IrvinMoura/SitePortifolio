@@ -28,17 +28,19 @@ const hero = $('.hero'),
   views = $$('[data-view]'),
   about = $('.about'),
   box = $('[data-words]'),
+  enso = $('.enso'),
   giro = $('.giro');
+let atual = -1;
 const header = () => {
-  const vh = innerHeight;
-  top.classList.toggle(
-    'solid',
-    rolo.getBoundingClientRect().top < 60 && end.getBoundingClientRect().top > 40,
-  );
+  const vh = innerHeight,
+    solido = rolo.getBoundingClientRect().top < 60 && end.getBoundingClientRect().top > 40;
   let cur = -1;
   secs.forEach((s, i) => {
     if (s.getBoundingClientRect().top < vh * 0.45) cur = i;
   });
+  top.classList.toggle('solid', solido);
+  if (cur === atual) return;
+  atual = cur;
   links.forEach((a, i) =>
     i === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'),
   );
@@ -102,6 +104,7 @@ function iniciar() {
   // o contexto 3D nasce logo depois do primeiro quadro e antes de os títulos se pintarem, para não cortar essa animação
   const palco = import('./mundo.js').then(async (m) => {
     await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+    await m.acordarPlaca();
     return [m, m.contexto($('#tela'))];
   });
   Promise.allSettled([
@@ -158,10 +161,7 @@ function iniciar() {
   const measure = () => {
     set(kake, '--hs', $('.seda').offsetHeight + 'px');
   };
-  const track = (e) => {
-    const r = e.getBoundingClientRect();
-    return clamp(-r.top / Math.max(1, r.height - innerHeight));
-  };
+  const track = (r) => clamp(-r.top / Math.max(1, r.height - innerHeight));
   // e se nem no mínimo houver uns 14 quadros por segundo, ficam as imagens paradas
   let ritmo = 0;
   const desistir = (ms) => {
@@ -194,7 +194,17 @@ function iniciar() {
     const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
     last = now;
     if (!paused) clock += dt;
-    const vh = innerHeight;
+    // todas as medidas vêm antes de qualquer escrita: ler depois de escrever obriga o navegador a refazer os estilos no meio do quadro
+    const vh = innerHeight,
+      hr = hero.getBoundingClientRect(),
+      rt = rolo.getBoundingClientRect(),
+      er = end.getBoundingClientRect(),
+      pr = paint.getBoundingClientRect(),
+      br = box.getBoundingClientRect(),
+      vr = views.map((v) => v.getBoundingClientRect()),
+      w = folha.clientWidth,
+      h = folha.clientHeight,
+      R = enso.clientWidth * 0.392;
     header();
     let moving = false;
     if (world) born += dt;
@@ -212,17 +222,15 @@ function iniciar() {
     to('my', paused ? st.my : mouse.y, 2.6);
 
     // abertura e travessia
-    const rt = rolo.getBoundingClientRect(),
-      er = end.getBoundingClientRect(),
-      onHero = rt.top > 0,
+    const onHero = rt.top > 0,
       onEnd = er.top < vh;
-    if (cena !== 0 || !onHero) st.p = clamp(st.p, track(hero) - 0.12, track(hero) + 0.12); // voltando de longe, não repete a viagem inteira
-    const p = to('p', track(hero), 7, 5);
+    if (cena !== 0 || !onHero) st.p = clamp(st.p, track(hr) - 0.12, track(hr) + 0.12); // voltando de longe, não repete a viagem inteira
+    const p = to('p', track(hr), 7, 5);
     set(hero, '--p', p);
     hero.classList.toggle('fora', p > 0.26);
     // capturas, serviços
-    for (const v of views) {
-      const r = v.getBoundingClientRect();
+    for (const [i, v] of views.entries()) {
+      const r = vr[i];
       if (r.top > vh * 1.2 || r.bottom < -vh * 0.4) continue;
       v._v ??= 0;
       const goal = part(vh - r.top, vh * 0.1, vh * 0.78),
@@ -239,10 +247,9 @@ function iniciar() {
       }
     }
     // a pintura
-    const pr = paint.getBoundingClientRect(),
-      u = to('u', part(vh - pr.top, vh * 0.45, vh * 1.08), 5);
+    const u = to('u', part(vh - pr.top, vh * 0.45, vh * 1.08), 5);
     set(kake, '--u', ease(u));
-    const q = to('q', track(paint), 6);
+    const q = to('q', track(pr), 6);
     const S = [
         part(q, 0.02, 0.27),
         ease(part(q, 0.24, 0.42)),
@@ -252,7 +259,7 @@ function iniciar() {
         ease(part(q, 0.83, 0.97)),
         0,
       ],
-      n = Math.min(items.length - 1, Math.floor(track(paint) * items.length));
+      n = Math.min(items.length - 1, Math.floor(track(pr) * items.length));
     bars.forEach((b, i) => set(b, '--f', clamp(q * bars.length - i)));
     if (n !== step) {
       items.forEach((e, i) => {
@@ -263,8 +270,6 @@ function iniciar() {
     }
     if (vis.has(paint)) {
       if (art && !art.frame(S, clock, ease(part(q, 0.84, 0.95)))) moving = true;
-      const w = folha.clientWidth,
-        h = folha.clientHeight;
       let x = 0.5,
         y = 0.5,
         on = 0,
@@ -331,13 +336,11 @@ function iniciar() {
       } else if (c < 0.4) stamped = false;
     }
     // sobre: as palavras e o ensō andam juntos
-    const br = box.getBoundingClientRect(),
-      k = to('k', clamp((vh * 0.95 - br.top) / (vh * 0.3 + br.height * 0.6)), 6);
+    const k = to('k', clamp((vh * 0.95 - br.top) / (vh * 0.3 + br.height * 0.6)), 6);
     if (br.top < vh * 1.3 && br.bottom > -vh * 0.5) {
       words.forEach((w, i) => w.classList.toggle('on', i / words.length < k));
       set(about, '--k', k);
-      const a = ((197 + k * 352 - 90) * Math.PI) / 180,
-        R = $('.enso').clientWidth * 0.392;
+      const a = ((197 + k * 352 - 90) * Math.PI) / 180;
       set(giro, '--gx', (Math.cos(a) * R).toFixed(1) + 'px');
       set(giro, '--gy', (Math.sin(a) * R).toFixed(1) + 'px');
       set(giro, '--gr', Math.sin(a) * 9);

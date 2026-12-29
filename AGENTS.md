@@ -49,7 +49,7 @@ Requer **Node ≥ 22.22** (recomendado: 24, ver `.node-version`).
 | `npm run build:test` | Build com a página interna `/interno/componentes` (usado pelos testes) |
 | `npm run test:visual` | Comparação visual (só local, referências por sistema operacional). `test:visual:update` regrava todas; revise as imagens antes de commitar |
 | `npm run verify` | Tudo acima menos Lighthouse e testes visuais, na ordem do CI |
-| `npm run prototype` | Protótipo da fase 2 em http://localhost:4322 |
+| `npm run prototype` | Protótipos do Emaki em http://localhost:4322/emaki-3/ |
 
 ## Fluxo de trabalho
 1. Confira a fase atual em `docs/ROADMAP.md` e trabalhe só nela.

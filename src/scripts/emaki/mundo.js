@@ -126,12 +126,30 @@ const lerp = (a, b, t) => a + (b - a) * t,
     return t * t * (3 - 2 * t);
   };
 
-export const contexto = (cv) => {
-  const gl = cv.getContext('webgl2', {
-    antialias: true,
-    alpha: false,
-    powerPreference: 'high-performance',
+const CONTEXTO = { antialias: true, alpha: false, powerPreference: 'high-performance' };
+/** O primeiro contexto 3D da página espera a placa acordar e trava a linha principal (20 a 80 ms).
+ * Um worker faz essa espera antes; o contexto de verdade nasce depois, em uns 3 ms. Se ele falhar, só se perde o adiantamento. */
+export const acordarPlaca = () =>
+  new Promise((ok) => {
+    setTimeout(ok, 500);
+    try {
+      const url = URL.createObjectURL(
+        new Blob([
+          `try{new OffscreenCanvas(1,1).getContext('webgl2',${JSON.stringify(CONTEXTO)})}catch{}postMessage(0)`,
+        ]),
+      );
+      const w = new Worker(url);
+      w.onmessage = w.onerror = () => {
+        w.terminate();
+        URL.revokeObjectURL(url);
+        ok();
+      };
+    } catch {
+      ok();
+    }
   });
+export const contexto = (cv) => {
+  const gl = cv.getContext('webgl2', CONTEXTO);
   if (!gl) throw new Error('sem WebGL2');
   semPlaca(gl);
   return gl;

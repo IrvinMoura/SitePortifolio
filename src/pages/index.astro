@@ -1,6 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import { Font } from 'astro:assets';
+import { Font, Image } from 'astro:assets';
+import logo from '../assets/brand/logo-im.webp';
+import capturaCelular from '../assets/memoriais/amelie-saude-mobile.png';
+import captura from '../assets/memoriais/amelie-saude.png';
 import PersonSchema from '../components/base/PersonSchema.astro';
 import SeoHead from '../components/base/SeoHead.astro';
 import { NATURE_LABELS, publishedFirst } from '../lib/content';
@@ -55,7 +58,7 @@ const others = projects.filter((p) => p !== featured);
     </div>
     <header class="top">
       <a class="logo" href="#inicio" aria-label="Irvin Marques, início">
-        <img src="/emaki/logo-im.webp" width="64" height="64" alt="" />
+        <Image src={logo} width={50} densities={[1, 2, 3]} quality={85} loading="eager" alt="" />
       </a>
       <nav aria-label="Principal">
         <button class="menu" aria-expanded="false" aria-controls="menu">
@@ -195,20 +198,21 @@ const others = projects.filter((p) => p !== featured);
             <article class="feat">
               <div class="shots" data-view>
                 <div class="shot">
-                  <img
-                    src="/emaki/amelie-saude.webp"
-                    width="1280"
-                    height="800"
-                    loading="lazy"
+                  <Image
+                    src={captura}
+                    widths={[480, 768, 1024, 1280]}
+                    sizes="(max-width: 56rem) 90vw, 56vw"
+                    quality={85}
                     alt="Página inicial do site da Amélie Saúde: recepção com painéis de madeira e o título “Saúde mental e bem-estar, num só lugar”."
                   />
                 </div>
                 <div class="phone">
-                  <img
-                    src="/emaki/amelie-saude-mobile.webp"
-                    loading="lazy"
-                    width="600"
-                    height="1022"
+                  <Image
+                    src={capturaCelular}
+                    width={600}
+                    widths={[200, 300, 450, 600]}
+                    sizes="(max-width: 56rem) 25vw, 12vw"
+                    quality={85}
                     alt="O mesmo site no celular."
                   />
                 </div>

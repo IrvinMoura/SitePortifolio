@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121319">
+<title>Protótipo · Emaki, mundo pintado</title>
+<link rel="preload" href="fonts/370e7b07d8e7a46d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/tinta.webp" as="image"><link rel="modulepreload" href="rolo.js"><link rel="modulepreload" href="mundo.js"><link rel="modulepreload" href="gl.js"><link rel="modulepreload" href="torii.js">
+{{arte}}
+<style>
+{{faces}}
+{{css}}
+</style>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="fundo" aria-hidden="true"><picture><source media="(max-aspect-ratio: 95/100)" srcset="img/portao-alto.webp"><img src="img/portao.webp" alt="" loading="lazy"></picture><canvas id="tela"></canvas></div>
+<header class="top"><a class="logo" href="#inicio" aria-label="Irvin Marques, início"><img src="img/logo-im.webp" width="64" height="64" alt=""></a>
+<nav aria-label="Principal"><button class="menu" aria-expanded="false" aria-controls="menu"><span class="so-leitor">Menu</span><i></i><i></i></button>
+<ul id="menu"><li><a href="#projetos">Projetos</a></li><li><a href="#servicos">O que faço</a></li><li><a href="#etapas">Etapas</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#contato">Contato</a></li></ul></nav></header>
+<button class="pausa" hidden><i aria-hidden="true"></i><span>Pausar animações</span></button>
+<main id="conteudo">
+
+<section class="hero" id="inicio"><div class="palco">
+<div class="hero-text"><p class="kick">Desenvolvedor · Bahia, Brasil</p><h1 aria-label="Irvin Marques"><span class="tinta" aria-hidden="true">Irvin</span> <span class="tinta" aria-hidden="true">Marques</span></h1>
+<p class="offer">Sites, automações e sistemas para negócios pequenos e médios.</p>
+<div class="acts"><a class="btn" href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a><a class="btn line" href="#contato">Vamos conversar</a></div></div>
+<p class="kick cue" aria-hidden="true">Role para atravessar<i></i></p>
+</div></section>
+
+<div class="rolo">
+<section class="sec" id="projetos"><div class="head"><span class="num" lang="ja" aria-hidden="true">一</span><h2 class="h2"><span class="tinta">Projetos</span></h2></div>
+<article class="feat"><div class="shots" data-view><div class="shot"><img src="img/amelie-saude.webp" width="1280" height="800" loading="lazy" alt="Página inicial do site da Amélie Saúde: recepção com painéis de madeira e o título “Saúde mental e bem-estar, num só lugar”."></div>
+<div class="phone"><img src="img/amelie-saude-mobile.webp" loading="lazy" width="600" height="1022" alt="O mesmo site no celular."></div></div>
+<div class="ficha"><p class="kick nature">Demonstrativo</p><h3>Amélie Saúde</h3><p>Site de uma clínica fictícia com sete especialidades, feito para levar o visitante da dúvida ao agendamento pelo WhatsApp.</p>
+<div class="meta kick"><span>Design e desenvolvimento, solo</span><span>HTML · CSS · JavaScript</span></div><a class="btn" href="https://amelie-saude.vercel.app">Abrir o site <span aria-hidden="true">↗</span></a></div></article>
+<a class="other" href="https://irvinmarques.vercel.app"><span class="mini" aria-hidden="true"><img src="img/este-site.webp" loading="lazy" width="1280" height="800" alt=""></span><span class="txt"><strong>Este site</strong><span>Este portfólio, inspirado nos rolos narrativos japoneses: pesquisa, desenho e código feitos por mim.</span></span><span class="kick">Projeto próprio ↗</span></a>
+</section>
+
+<section class="sec" id="servicos"><div class="head"><span class="num" lang="ja" aria-hidden="true">二</span><h2 class="h2"><span class="tinta">O que eu faço</span></h2></div>
+<ul class="rows">
+<li class="row" data-view><h3>Sites</h3>{{noren}}<p>Feitos a partir da identidade e dos objetivos do negócio: rápidos no celular, fáceis de achar no Google e com um caminho claro até o contato.</p></li>
+<li class="row" data-view><h3>Automações</h3>{{shishi}}<p>Encontro onde estão o retrabalho e a digitação repetida e automatizo essa parte. Por exemplo: o pedido do formulário entra direto no sistema e a equipe é avisada na hora.</p></li>
+<li class="row" data-view><h3>Sistemas</h3>{{soroban}}<p>Sob medida, com as regras da empresa e abertos no navegador. Por exemplo: agenda, cadastro de clientes e um painel com os números do mês.</p></li>
+</ul></section>
+
+<section class="paint" id="etapas"><div class="in">
+<div class="lado"><div class="head"><span class="num" lang="ja" aria-hidden="true">三</span><h2 class="h2"><span class="tinta">Como um projeto anda</span></h2></div><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<ol class="steps">
+<li class="on"><p class="kick">1 de 5</p><h3>Conversa</h3><p>Você me conta como o trabalho acontece hoje. Eu faço muitas perguntas.</p><p class="get"><b class="kick">Você recebe</b>Um resumo do que entendi e do que proponho.</p></li>
+<li><p class="kick">2 de 5</p><h3>Combinado</h3><p>O que vou fazer, em quanto tempo e o que fica de fora, tudo por escrito.</p><p class="get"><b class="kick">Você recebe</b>Escopo e prazo.</p></li>
+<li><p class="kick">3 de 5</p><h3>Versões</h3><p>A cada etapa você testa uma versão funcionando, com os seus próprios dados.</p><p class="get"><b class="kick">Você recebe</b>Acesso para testar.</p></li>
+<li><p class="kick">4 de 5</p><h3>Entrega</h3><p>Coloco no ar, mostro como usar e entrego o código.</p><p class="get"><b class="kick">Você recebe</b>O sistema funcionando e o código.</p></li>
+<li><p class="kick">5 de 5</p><h3>Depois</h3><p>Corrijo o que aparecer no uso real. Melhorias novas a gente combina.</p><p class="get"><b class="kick">Você recebe</b>Suporte combinado na proposta.</p></li>
+</ol></div>
+<div class="kake" aria-hidden="true"><svg class="cordao" viewBox="0 0 200 40"><path d="M18 40L100 5l82 35"/><circle cx="100" cy="5" r="4"/></svg><div class="vara"></div>
+<div class="seda"><div class="folha"><img src="img/pintura-final.webp" loading="lazy" width="800" height="1000" alt=""><canvas id="obra"></canvas><div class="selo">IM</div><div class="carimbo"></div><div class="mao">{{fude}}</div></div></div>
+<div class="jiku"></div></div></div></section>
+
+<section class="sec about" id="sobre"><div class="lado"><div class="head"><span class="num" lang="ja" aria-hidden="true">四</span><h2 class="h2"><span class="tinta">O pintor da obra</span></h2></div><p data-words>Sou programador baiano, formando em Ciência da Computação. Se o seu negócio ainda depende de planilha, papel ou mensagem de WhatsApp para funcionar, eu ajudo a transformar essa rotina em uma ferramenta simples.</p></div>
+<div class="enso" aria-hidden="true"><div class="anel"></div><div class="giro">{{fude}}</div></div></section>
+</div>
+
+<section class="end" id="contato"><picture class="mar" aria-hidden="true"><source media="(max-aspect-ratio: 95/100)" srcset="img/mar-alto.webp"><img src="img/mar.webp" loading="lazy" alt=""></picture><div class="palco">
+<div class="fala"><span class="num" lang="ja" aria-hidden="true">五</span><h2><span class="tinta">Vamos</span> <span class="tinta">conversar?</span></h2><p>Me conte em poucas linhas o que acontece hoje no seu negócio e o que você gostaria que mudasse.</p>
+<div class="acts"><a class="btn" href="mailto:irvinmoura27@gmail.com">Enviar e-mail <span aria-hidden="true">→</span></a></div></div>
+<footer class="foot"><span>Irvin Marques</span><a href="https://www.instagram.com/irvin_marques/">Instagram</a><a href="https://github.com/IrvinMoura">GitHub</a><a href="https://www.linkedin.com/in/irvinmarques/">LinkedIn</a></footer></div></section>
+</main>
+<script type="module" src="rolo.js"></script>
+</body></html>

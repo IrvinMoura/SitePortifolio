@@ -1,0 +1,9 @@
+
+/* versão CLT: experiência, projetos em linha e ferramentas */
+.row .o{max-width:34rem}.row .o p{color:var(--ink)}.row .o .kick{font-size:.75rem;color:var(--muted)}.row .o .kick:first-child{color:var(--shu-ink);margin-bottom:.7rem}.row .o .kick:last-child{margin-top:1rem}
+.usei{margin-top:clamp(2.5rem,6vh,4rem);display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8rem clamp(1.5rem,4vw,4rem);align-items:baseline}.usei ul{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;font-size:1.08rem}
+.other+.other{margin-top:0;border-top:0}.other.so{grid-template-columns:minmax(0,1fr) auto}
+.btn[href="#experiencia"]:hover span,.btn[href="#servicos"]:hover span{transform:translateY(.25rem)}
+@media(max-width:56rem){.row .o{grid-column:1/-1;max-width:none}.usei{grid-template-columns:minmax(0,1fr)}.other.so{grid-template-columns:minmax(0,1fr)}.other.so .kick{grid-column:1}}
+@media(max-width:30rem){.hero-text .acts{gap:.45rem;flex-wrap:nowrap}.hero-text .btn{padding:.85rem .75rem;font-size:.9rem;gap:.4rem;white-space:nowrap}}
+@media(max-width:22rem){.hero-text .btn span{display:none}}

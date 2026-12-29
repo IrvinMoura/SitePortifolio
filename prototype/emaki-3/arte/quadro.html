@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><base href="../"><style>*{margin:0}canvas{position:fixed;inset:0;width:100vw;height:100vh}</style><canvas></canvas>
+<!-- Um quadro parado do mundo, para gerar as imagens de reserva (img/portao*, img/mar*). -->
+<script type=module>
+import { mundo } from './mundo.js'; const m = await mundo(document.querySelector('canvas')); await m.bahia();
+window.go = (o) => { for (let i = 0; i < (o.scene ? 30 : 1); i++) m.frame({ scene: 0, p: 0, time: 8, mx: 0, my: 0, reveal: 1, drop: 1, ripples: [], scale: 1, ...o }); }; window.ok = 1;
+</script>

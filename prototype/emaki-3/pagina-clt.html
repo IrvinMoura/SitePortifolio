@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121319">
+<title>Protótipo · Emaki, experiência</title>
+<link rel="preload" href="fonts/370e7b07d8e7a46d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/tinta.webp" as="image"><link rel="modulepreload" href="rolo.js"><link rel="modulepreload" href="mundo.js"><link rel="modulepreload" href="gl.js"><link rel="modulepreload" href="torii.js">
+{{arte}}
+<style>
+{{faces}}
+{{css}}
+</style>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="fundo" aria-hidden="true"><picture><source media="(max-aspect-ratio: 95/100)" srcset="img/portao-alto.webp"><img src="img/portao.webp" alt="" loading="lazy"></picture><canvas id="tela"></canvas></div>
+<header class="top"><a class="logo" href="#inicio" aria-label="Irvin Marques, início"><img src="img/logo-im.webp" width="64" height="64" alt=""></a>
+<nav aria-label="Principal"><button class="menu" aria-expanded="false" aria-controls="menu"><span class="so-leitor">Menu</span><i></i><i></i></button>
+<ul id="menu"><li><a href="#servicos">Experiência</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#etapas">Percurso</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#contato">Contato</a></li></ul></nav></header>
+<button class="pausa" hidden><i aria-hidden="true"></i><span>Pausar animações</span></button>
+<main id="conteudo">
+
+<section class="hero" id="inicio"><div class="palco">
+<div class="hero-text"><p class="kick">Desenvolvedor · Bahia, Brasil</p><h1 aria-label="Irvin Marques"><span class="tinta" aria-hidden="true">Irvin</span> <span class="tinta" aria-hidden="true">Marques</span></h1>
+<p class="offer">Trabalho com APIs, dados e interfaces web.</p>
+<div class="acts"><a class="btn" href="#servicos">Ver experiência <span aria-hidden="true">↓</span></a><a class="btn line" href="https://github.com/IrvinMoura">GitHub</a><a class="btn line" href="https://www.linkedin.com/in/irvinmarques/">LinkedIn</a></div></div>
+<p class="kick cue" aria-hidden="true">Role para atravessar<i></i></p>
+</div></section>
+
+<div class="rolo">
+<section class="sec" id="servicos"><div class="head"><span class="num" lang="ja" aria-hidden="true">一</span><h2 class="h2"><span class="tinta">Experiência</span></h2></div>
+<ul class="rows">
+<li class="row" data-view><h3>Dados</h3>{{soroban}}<div class="o"><p class="kick">SEMOB · estágio · ago 2025 a ago 2026</p><p>Na Secretaria de Mobilidade Urbana de Feira de Santana, fiz um painel que lê as planilhas da frota de ônibus e calcula quilometragem, passageiros e receita por operadora.</p><p class="kick">Python · pandas · Streamlit · Plotly</p></div></li>
+<li class="row" data-view><h3>APIs</h3>{{shishi}}<div class="o"><p class="kick">Softnew · API da MedNews</p><p>Trabalhei na refatoração de uma API médica: arquitetura modular, balanceamento de carga e execução segura de consultas SQL pesadas.</p><p class="kick">API · SQL · load balancer · documentação</p></div></li>
+<li class="row" data-view><h3>Web</h3>{{noren}}<div class="o"><p class="kick">SEMOB · portal de linhas</p><p>Fiz um portal de linhas e itinerários de ônibus, com mapa interativo e uma área para desenhar as rotas, pensado para o celular dos fiscais.</p><p class="kick">React · Next.js · TypeScript · PostgreSQL</p></div></li>
+</ul>
+<div class="usei"><h3 class="kick">Também já usei</h3><ul><li>JavaScript</li><li>MySQL</li><li>Supabase</li><li>TensorFlow</li><li>OpenCV</li><li>Jest</li><li>n8n</li><li>Git</li></ul></div>
+</section>
+
+<section class="sec" id="projetos"><div class="head"><span class="num" lang="ja" aria-hidden="true">二</span><h2 class="h2"><span class="tinta">Projetos</span></h2></div>
+<article class="feat"><div class="shots" data-view><div class="shot"><img src="img/amelie-saude.webp" width="1280" height="800" loading="lazy" alt="Página inicial do site da Amélie Saúde: recepção com painéis de madeira e o título “Saúde mental e bem-estar, num só lugar”."></div>
+<div class="phone"><img src="img/amelie-saude-mobile.webp" loading="lazy" width="600" height="1022" alt="O mesmo site no celular."></div></div>
+<div class="ficha"><p class="kick nature">Demonstrativo</p><h3>Amélie Saúde</h3><p>Site de uma clínica fictícia com sete especialidades, feito para levar o visitante da dúvida ao agendamento pelo WhatsApp.</p>
+<div class="meta kick"><span>Design e desenvolvimento, solo</span><span>HTML · CSS · JavaScript</span></div><a class="btn" href="https://amelie-saude.vercel.app">Abrir o site <span aria-hidden="true">↗</span></a></div></article>
+<a class="other so" href="https://github.com/IrvinMoura/InMotion"><span class="txt"><strong>InMotion</strong><span>Jogar Minecraft com o corpo, só com uma webcam: o programa reconhece os gestos e os transforma em teclado e mouse. Feito em grupo de três, em Python, com MediaPipe e OpenCV.</span></span><span class="kick">Acadêmico · código ↗</span></a>
+<a class="other so" href="https://github.com/IrvinMoura/IA-CIFAR10"><span class="txt"><strong>Classificador CIFAR-10</strong><span>Rede neural que reconhece dez tipos de imagem, primeiro lugar em uma competição acadêmica. Feita em Python, com TensorFlow.</span></span><span class="kick">Acadêmico · código ↗</span></a>
+</section>
+
+<section class="paint" id="etapas"><div class="in">
+<div class="lado"><div class="head"><span class="num" lang="ja" aria-hidden="true">三</span><h2 class="h2"><span class="tinta">O caminho até aqui</span></h2></div><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<ol class="steps">
+<li class="on"><p class="kick">Fev 2023</p><h3>Faculdade</h3><p>Entro em Ciência da Computação na UNIFACS, em Feira de Santana, no turno da noite.</p><p class="get"><b class="kick">Formação</b>Bacharelado, com conclusão em dezembro de 2026.</p></li>
+<li><p class="kick">Mai 2025</p><h3>Redes neurais</h3><p>Treino um classificador de imagens e fico em primeiro lugar em uma competição acadêmica.</p><p class="get"><b class="kick">Ferramentas</b>Python e TensorFlow.</p></li>
+<li><p class="kick">Ago 2025</p><h3>Estágio</h3><p>Entro na SEMOB e faço o painel com os relatórios da frota de ônibus.</p><p class="get"><b class="kick">Ferramentas</b>Python, pandas e Streamlit.</p></li>
+<li><p class="kick">Jun 2026</p><h3>Portal</h3><p>Faço o portal de linhas e itinerários, com mapa e desenho de rotas.</p><p class="get"><b class="kick">Ferramentas</b>React, Next.js e PostgreSQL.</p></li>
+<li><p class="kick">Nov 2026</p><h3>InMotion</h3><p>Em grupo, entrego um programa que controla jogos com o movimento do corpo.</p><p class="get"><b class="kick">Ferramentas</b>Python, MediaPipe e OpenCV.</p></li>
+</ol></div>
+<div class="kake" aria-hidden="true"><svg class="cordao" viewBox="0 0 200 40"><path d="M18 40L100 5l82 35"/><circle cx="100" cy="5" r="4"/></svg><div class="vara"></div>
+<div class="seda"><div class="folha"><img src="img/pintura-final.webp" loading="lazy" width="800" height="1000" alt=""><canvas id="obra"></canvas><div class="selo">IM</div><div class="carimbo"></div><div class="mao">{{fude}}</div></div></div>
+<div class="jiku"></div></div></div></section>
+
+<section class="sec about" id="sobre"><div class="lado"><div class="head"><span class="num" lang="ja" aria-hidden="true">四</span><h2 class="h2"><span class="tinta">O pintor da obra</span></h2></div><p data-words>Sou programador baiano, formando em Ciência da Computação pela UNIFACS. Passei um ano em uma secretaria pública transformando planilhas da frota de ônibus em painéis.</p></div>
+<div class="enso" aria-hidden="true"><div class="anel"></div><div class="giro">{{fude}}</div></div></section>
+</div>
+
+<section class="end" id="contato"><picture class="mar" aria-hidden="true"><source media="(max-aspect-ratio: 95/100)" srcset="img/mar-alto.webp"><img src="img/mar.webp" loading="lazy" alt=""></picture><div class="palco">
+<div class="fala"><span class="num" lang="ja" aria-hidden="true">五</span><h2><span class="tinta">Vamos</span> <span class="tinta">conversar?</span></h2><p>Me escreva por e-mail ou LinkedIn. Também mostro o código e conto como cada trabalho foi feito.</p>
+<div class="acts"><a class="btn" href="mailto:irvinmoura27@gmail.com">Enviar e-mail <span aria-hidden="true">→</span></a><a class="btn line" href="https://www.linkedin.com/in/irvinmarques/">LinkedIn</a></div></div>
+<footer class="foot"><span>Irvin Marques</span><a href="https://www.instagram.com/irvin_marques/">Instagram</a><a href="https://github.com/IrvinMoura">GitHub</a><a href="https://www.linkedin.com/in/irvinmarques/">LinkedIn</a></footer></div></section>
+</main>
+<script type="module" src="rolo.js"></script>
+</body></html>
